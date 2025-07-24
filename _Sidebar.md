@@ -1,40 +1,38 @@
-## 🧩 Sidebar Component
-
-This component renders the project’s main navigation links. Place this file at `src/components/Sidebar.jsx`.
-
-```jsx
+// src/components/Sidebar/Sidebar.jsx
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom'; // or your preferred router
+
+const sidebarItems = [
+  { title: 'Home', path: '/' },
+  { title: 'Overview', path: '/overview' },
+  { title: 'Getting Started', path: '/getting-started' },
+  { title: 'Roadmap', path: '/roadmap' },
+  { title: 'Architecture', path: '/architecture' },
+  { title: 'Guides & Tutorials', path: '/guides' },
+  { title: 'References', path: '/references' },
+];
 
 export default function Sidebar() {
-  const links = [
-    { to: '/', label: 'Home' },
-    { to: '/overview', label: 'Overview' },
-    { to: '/getting-started', label: 'Getting Started' },
-    { to: '/roadmap', label: 'Roadmap' },
-    { to: '/architecture', label: 'Architecture' },
-    { to: '/guides', label: 'Guides & Tutorials' },
-    { to: '/references', label: 'References' },
-  ];
-
   return (
-    <aside className="w-64 h-full bg-gray-800 text-gray-100 p-4">
-      <h2 className="text-xl font-semibold mb-6">WorkspacesAI</h2>
-      <nav className="space-y-2">
-        {links.map(({ to, label }) => (
+    <div className="w-64 h-full bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 flex flex-col">
+      <div className="px-6 py-4">
+        <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">
+          📚 Wiki
+        </h1>
+      </div>
+      <nav className="flex-1 overflow-y-auto px-2 space-y-1">
+        {sidebarItems.map((item) => (
           <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              `block px-3 py-2 rounded hover:bg-gray-700 ${
-                isActive ? 'bg-gray-700 font-bold' : ''
-              }`
-            }
+            key={item.path}
+            to={item.path}
+            exact
+            className="block px-4 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+            activeClassName="bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 font-semibold"
           >
-            {label}
+            {item.title}
           </NavLink>
         ))}
       </nav>
-    </aside>
+    </div>
   );
 }
